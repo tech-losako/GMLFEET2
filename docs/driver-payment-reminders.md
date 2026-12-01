@@ -201,3 +201,29 @@ unknown provider outcome is not resent automatically. Runtime payment links are
 encrypted for fallback and expire after the reminder day. The body in the existing
 WhatsApp reminder template document is preserved; no Meta template is edited by
 this deployment.
+
+
+## Separate first weekly due date — 1 December 2026
+
+`first_payment_date` remains the daily charge start. `first_weekly_due_date` is the
+first actual weekly deadline (normally seven calendar days later). Daily repayment
+rows are grouped in blocks of six; `settlement_on` records their shared deadline.
+The next block begins with the seventh chargeable row. No short opening week is
+made overdue merely because Sunday passed. Daily row dates, amounts, allocations
+and receipts remain unchanged.
+
+The cashier's activation and calendar editor show both dates separately. An admin
+can record explicit bank-plan shifts by instalment number, for example
+`8=2026-12-26` and `9=2027-01-02` from Henock's supplied LOLC plan. These shift
+deadlines only, not daily rates, capital or interest. The audited calendar RPC is
+`set_weekly_payment_calendar`; it rejects dates before their chargeable block ends.
+
+Aristote's daily charges start 25 November; the first six are 25–28 November and
+30 November–1 December. They are due 2 December (213 USD); the next six are due
+9 December. His reminder is 1 December at 18:00 Kinshasa. Existing recorded
+account reconciliations preserve their paid-through boundary and subsequent
+agreed due dates; Marcel's pending real receipt and 4 December payment are kept.
+
+Validation: `first-weekly-due-database.cjs`, `first-weekly-due-browser.cjs` and
+the activation/calendar editor browser check. No payment is inserted or reversed
+by the calendar update.

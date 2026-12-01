@@ -1,8 +1,10 @@
 /* Settlement dates are separate from the daily allocation ledger. */
 (function(root){
  'use strict';
- function settlementDate(date,contract){
+ function settlementDate(date,contract,explicit){
   if(contract?.payment_frequency!=='weekly')return date;
+  if(explicit)return explicit;
+  if(contract.first_weekly_due_date&&contract.first_payment_date){let count=0;const excluded=new Set(contract.excluded_dates||[]);for(let d=new Date(contract.first_payment_date+'T12:00:00Z');d.toISOString().slice(0,10)<=date;d.setUTCDate(d.getUTCDate()+1)){const key=d.toISOString().slice(0,10);if(d.getUTCDay()!==0&&!excluded.has(key))count++;}const term=Math.max(0,Math.floor((count-1)/6)),override=(contract.weekly_due_overrides||[]).find(x=>Number(x.term)===term+1);if(override)return override.due_on;const due=new Date(contract.first_weekly_due_date+'T12:00:00Z');due.setUTCDate(due.getUTCDate()+term*7);return due.toISOString().slice(0,10);}
   const d=new Date(date+'T12:00:00Z');
   d.setUTCDate(d.getUTCDate()+((Number(contract.weekly_due_day||7)-(d.getUTCDay()||7)+7)%7));
   return d.toISOString().slice(0,10);
@@ -13,7 +15,7 @@
   for(const s of schedules.filter(s=>s.contract_id===contract.id).sort((a,b)=>a.due_on.localeCompare(b.due_on))){
    const paid=paidBySchedule.get(s.id)||0;
    const remaining=Math.max(0,Math.round((Number(s.lolc_due)+Number(s.gml_due))*100)-paid);
-   const day=settlementDate(s.due_on,contract);groups.set(day,(groups.get(day)||0)+remaining);
+   const day=settlementDate(s.due_on,contract,s.settlement_on);groups.set(day,(groups.get(day)||0)+remaining);
   }
   const terms=[...groups].filter(([,n])=>n>0).map(([date,n])=>({date,amount:n/100}));
   const due=terms.filter(t=>t.date<=date),next=terms.find(t=>t.date>date);
