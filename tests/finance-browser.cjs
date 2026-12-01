@@ -8,7 +8,7 @@ function fixture(){
  window.fixtureTables=tables;
  class Query{
   constructor(table){this.table=table;this.filters=[];this.mode='read';this.offset=0;this.end=999;}
-  select(){return this;}eq(k,v){this.filters.push(r=>r[k]===v);return this;}order(){return this;}range(a,b){this.offset=a;this.end=b;return this;}single(){this.one=true;return this;}maybeSingle(){this.one=true;return this;}
+  select(){return this;}in(k,values){this.filters.push(r=>values.includes(r[k]));return this;}eq(k,v){this.filters.push(r=>r[k]===v);return this;}order(){return this;}range(a,b){this.offset=a;this.end=b;return this;}single(){this.one=true;return this;}maybeSingle(){this.one=true;return this;}
   insert(payload){this.mode='insert';this.payload=payload;return this;}update(payload){this.mode='update';this.payload=payload;return this;}
   then(resolve,reject){return Promise.resolve().then(()=>{
    if(window.fixtureDenied&&this.table==='staff_members')return {data:null,error:null};

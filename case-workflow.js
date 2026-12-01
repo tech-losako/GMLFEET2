@@ -91,6 +91,7 @@
   const contractHost=document.createElement('section');
   panels.push({id:'contract',label:a.program_type==='YANGO'?'Conditions Yango':'Contrat',nodes:[contractHost]});
   window.GMFleetContracts.mount(a,c,contractHost);
+  window.GMFleetFinance?.mountAdvance(sections[0],a,c);
   window.GMFleetClientInformation?.mount(sections[0],a,c);
   window.GMFleetMobileOwnerAccess?.mount(sections[0],a,c);
   window.GMFleetServiceSetup?.mountCase(contractHost,a,c);

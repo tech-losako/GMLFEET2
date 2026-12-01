@@ -227,3 +227,26 @@ agreed due dates; Marcel's pending real receipt and 4 December payment are kept.
 Validation: `first-weekly-due-database.cjs`, `first-weekly-due-browser.cjs` and
 the activation/calendar editor browser check. No payment is inserted or reversed
 by the calendar update.
+
+
+## Read-only paid-ahead visibility — 1 December 2026
+
+Versements now includes **Réglés d’avance**. The same summary appears in the
+driver file and contract: money already allocated to future deadlines, fully
+covered future periods, the end of the last continuously settled service period,
+and the next unpaid deadline with its remaining amount. A partial future
+instalment states both the allocated amount and the remainder.
+
+The summary uses integer cents, recorded signed allocations and the shared
+settlement dates. It excludes instalments due today from the *future* advance
+amount, accounts for reversals and does not treat zero-value calendar adjustments
+as paid-ahead cash. Old arrears remain separate and prevent a misleading
+continuously-paid-through date. This is allocated payment coverage, not a wallet
+balance. No amount, allocation, due date or notification rule is changed.
+
+Fictional examples as of 1 December: 426 USD covers the deadlines of 2 and
+9 December, with 213 USD next due 16 December; 300 USD covers the first deadline
+and 87 USD of the second, leaving 126 USD due 9 December. The driver-file query
+is scoped to the existing contract and its schedule IDs using existing staff
+read access. Verification: `payment-advance-model.cjs` and
+`payment-advance-browser.cjs`, including unchanged payment/allocation fixtures.
