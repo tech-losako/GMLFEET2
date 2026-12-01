@@ -24,6 +24,7 @@ export async function sendTrackedSMS(db:any,p:any,message:string|(()=>Promise<st
 }
 export async function sendReservedSMS(db:any,saved:any,message?:string|(()=>Promise<string|null>),retry=false){
  const isTest=saved.kind==='whatsapp_test'&&!saved.fallback_of,options=saved.whatsapp_template?await whatsappOptions(isTest):null;
+ if(isTest&&options)console.info(JSON.stringify({event:'gmfleet_whatsapp_readiness',configured:options.configured,enabled:options.enabled,weekly_reminder_approved:options.approved.includes('gml_rappel_versement_hebdomadaire_fr'),meta_error_code:options.meta_error_code||null}));
  if(isTest&&(!options?.configured||(saved.whatsapp_template!=='GMFLEET_INVALID_TEMPLATE_TEST'&&!options.approved.includes(saved.whatsapp_template)))){await smsRpc(db,'cancel_whatsapp_notification',{id:saved.id,reason:'Configuration ou modèle WhatsApp non vérifié'});return {id:saved.id,status:'not_configured',error:'Configuration ou modèle WhatsApp non vérifié'};}
  const claimed=await smsRpc(db,'claim_sms_dispatch',{id:saved.id,retry,whatsapp_enabled:!!options?.enabled,approved_templates:options?.approved||[],whatsapp_test:isTest&&!!options?.configured});
  if(!claimed)return {id:saved.id,status:saved.status,error:saved.error,replayed:true};
@@ -35,7 +36,8 @@ export async function sendReservedSMS(db:any,saved:any,message?:string|(()=>Prom
   try{
    const payload=await smsRpc(db,'get_whatsapp_payload',{id:claimed.id});
    const envelope=await encryptWhatsAppRuntime(claimed.id,{sms:text});
-   const expires_at=new Date(Date.now()+(claimed.kind==='staff_invitation'?30*60*1000:48*3600000)).toISOString();
+   const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kinshasa',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const expires_at=claimed.kind==='driver_payment_reminder'?new Date(localDay+'T22:59:59Z').toISOString():new Date(Date.now()+(claimed.kind==='staff_invitation'?30*60*1000:48*3600000)).toISOString();
    if(!await smsRpc(db,'save_whatsapp_runtime',{id:claimed.id,ciphertext:envelope,expires_at}))throw Error('Private transport unavailable');
    const parameters=whatsappRuntimeParameters(payload,text);
    result=await providerWhatsApp(claimed.recipient,payload.template,parameters);

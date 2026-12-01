@@ -168,3 +168,36 @@ collection on 7 November for the weekly contract. No reminder was queued or test
 sent during deployment. The authenticated service endpoint rejects unauthenticated
 reminder-test requests (HTTP 401); public/authenticated database roles cannot prepare
 payment capabilities. Production cron is active.
+
+
+## Weekly reconciliation update — 1 December 2026
+
+Car na ngai uses weekly settlement and six chargeable days (Monday–Saturday).
+`weekly_due_day` explicitly chooses the contractual deadline; Sunday is never a
+chargeable service day. The due date is fixed by agreement, not moved whenever a
+partial or late payment arrives. Reminders use that same date and run at 18:00
+Kinshasa on the preceding day. They describe the upcoming instalment only.
+
+Marcel's agreed deadline is Friday, next payment 4 December. His correction uses
+an audited reversal/replacement of the mistaken 25 USD receipt with the confirmed
+225 USD receipt dated 27 November, followed by an explicitly separate non-cash
+calendar reconciliation through that date. Original receipts, reversed allocations,
+original signed totals and the prior schedule snapshot are retained. A reconciliation
+is not another cash receipt or a bank deposit.
+
+The live calendar is shared by cashier balances, driver payment context and
+reminders. A current unfinished week is labelled upcoming, not overdue. Quiet
+background checks never rebuild the payment page; changed records show a fixed
+update button without moving the scroll position.
+
+Confirmed cash and verified digital payments enqueue confirmations after allocation
+has completed, so the GML amount is the final recorded split. Technical correction
+reversals in a reconciliation do not send contradictory cancellation alerts.
+
+Weekly WhatsApp reminders use `gml_rappel_versement_hebdomadaire_fr` only when
+Meta approves its exact catalogue body and the recipient has recorded consent.
+Otherwise SMS is used. A definite WhatsApp failure creates one SMS fallback; an
+unknown provider outcome is not resent automatically. Runtime payment links are
+encrypted for fallback and expire after the reminder day. The body in the existing
+WhatsApp reminder template document is preserved; no Meta template is edited by
+this deployment.

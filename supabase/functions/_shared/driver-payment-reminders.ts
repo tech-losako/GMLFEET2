@@ -7,7 +7,7 @@ export function paymentReminderText(j:any,token:string){
  const amount=(v:any)=>{const n=Number(v);if(!Number.isFinite(n)||n<0||n>=1e12)throw Error('Montant invalide');return n.toFixed(2);};
  const name=String(j.driver_name||'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-zA-Z0-9 -]/g,'').trim().split(/\s+/)[0].slice(0,16),date=j.due_on.split('-').reverse().join('/');
  const due=amount(j.current_amount),arrears=amount(j.arrears),total=amount(j.amount),link=site+'/p#token='+token;
- const detail=j.kind==='saturday'?'solde semaine '+due+' + arriere '+arrears+' = '+total+' '+j.currency+'. Avant votre activite personnelle.':j.kind==='weekly'?'demain '+date+', semaine '+due+' + arriere '+arrears+' = '+total+' '+j.currency+'.':date+', jour '+due+' + arriere '+arrears+' = '+total+' '+j.currency+'. Avant 21h.';
+ const detail=j.kind==='saturday'?'solde semaine '+due+' + arriere '+arrears+' = '+total+' '+j.currency+'. Avant votre activite personnelle.':j.kind==='weekly'?'votre versement hebdomadaire de '+due+' '+j.currency+' est prevu demain '+date+'. Merci.':date+', jour '+due+' + arriere '+arrears+' = '+total+' '+j.currency+'. Avant 21h.';
  const text='GM Fleet'+(name?' '+name:'')+': '+detail+' Payer: '+link;
  if(text.length>306||/[^\x20-\x7E]/.test(text))throw Error('Rappel trop long');return text;
 }

@@ -106,5 +106,9 @@
   "gml_compte_equipe_invitation_fr": {
     "body": "Bonjour {{1}}, votre compte équipe GM Fleet a été créé avec le rôle {{2}}.\nPour terminer la configuration de votre accès, utilisez le lien personnel suivant : {{3}}\nNe partagez pas ce lien. Contactez votre administrateur s’il est expiré.",
     "count": 3
+  },
+  "gml_rappel_versement_hebdomadaire_fr": {
+    "body": "Bonjour {{1}}, votre versement hebdomadaire GM Fleet est prévu demain, le {{2}}, selon votre calendrier contractuel.\nMontant de cette échéance : {{3}} {{4}}.\nVotre lien personnel de paiement : {{5}}\nSi ce versement est déjà enregistré, aucune action n’est nécessaire. Contactez votre agent pour toute question.",
+    "count": 5
   }
 }

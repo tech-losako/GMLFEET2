@@ -4,7 +4,7 @@
  function settlementDate(date,contract){
   if(contract?.payment_frequency!=='weekly')return date;
   const d=new Date(date+'T12:00:00Z');
-  d.setUTCDate(d.getUTCDate()+((7-d.getUTCDay())%7));
+  d.setUTCDate(d.getUTCDate()+((Number(contract.weekly_due_day||7)-(d.getUTCDay()||7)+7)%7));
   return d.toISOString().slice(0,10);
  }
  function collection(contract,schedules,allocations,date){

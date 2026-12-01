@@ -4,3 +4,4 @@
 button.link-button{color:#086d79;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 button.primary:disabled,button.secondary:disabled{background:#e4e9ed!important;color:#687887!important;border-color:#cfd8df!important;box-shadow:none!important;cursor:not-allowed}
 button:focus-visible{outline:3px solid #205ecb;outline-offset:3px}
+#financeUpdates{position:fixed;right:20px;bottom:88px;z-index:30;max-width:calc(100vw - 40px);background:#087c80;color:white;border-color:#087c80;box-shadow:0 3px 14px #183c4540}
