@@ -1,0 +1,6 @@
+/* Filled action controls stay distinct from navigation, filters and disabled states. */
+.header-actions button.secondary,.card-heading button.secondary,.form-footer button.secondary,.case-dialog button.secondary,.row button.secondary{background:#087c80;color:#fff;border:1px solid #087c80;font-weight:650;box-shadow:0 2px 3px #14374816}
+.header-actions button.secondary:hover,.card-heading button.secondary:hover,.form-footer button.secondary:hover,.case-dialog button.secondary:hover,.row button.secondary:hover{background:#06666a;border-color:#06666a;color:#fff}
+button.link-button{color:#086d79;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+button.primary:disabled,button.secondary:disabled{background:#e4e9ed!important;color:#687887!important;border-color:#cfd8df!important;box-shadow:none!important;cursor:not-allowed}
+button:focus-visible{outline:3px solid #205ecb;outline-offset:3px}

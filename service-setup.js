@@ -19,7 +19,7 @@ window.GMFleetServiceSetup=(()=>{
   const labels=names=>names.map(n=>form.elements.namedItem(n)?.closest('label')).filter(Boolean),fields=form.querySelector('.fields');
   const vehicleDetails=document.createElement('details');vehicleDetails.className='setup-vehicle-details';vehicleDetails.open=true;vehicleDetails.innerHTML='<summary>Détails du véhicule · repris automatiquement</summary>';labels(['model','plate','vin','tracker_id']).forEach(l=>vehicleDetails.append(l));
   const identity=[...labels(['application_id','fleet_vehicle']),vehicleDetails];
-  const dates=labels(['start_date','end_date','first_payment_date','currency','daily_lolc','daily_gml','excluded_dates']);dates.push(form.querySelector('.day-picker'),form.querySelector('[data-contract-condition]'));
+  const dates=labels(['start_date','end_date','first_payment_date','payment_frequency','currency','daily_lolc','daily_gml','excluded_dates']);dates.push(form.querySelector('.day-picker'),form.querySelector('[data-contract-condition]'));
   const confirm=form.querySelector('#contractPreview')?.nextElementSibling;
   wizard(form,[['Chauffeur & véhicule',identity],['Dates & état du véhicule',dates],['Bilan avant départ',[host,form.querySelector('#contractPreview'),confirm]]]);fields?.remove();
   const terms=document.createElement('p');terms.className='setup-auto-terms';form.querySelectorAll('.setup-page')[1].querySelector('h3').after(terms);
